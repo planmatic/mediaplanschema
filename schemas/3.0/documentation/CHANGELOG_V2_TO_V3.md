@@ -273,7 +273,7 @@ This document provides a comprehensive field-by-field comparison between v2.0 an
 | partner_custom | partner_custom | Unchanged | string |
 | media_product | media_product | Unchanged | string |
 | media_product_custom | media_product_custom | Unchanged | string |
-| location_type | location_type | Unchanged | string (enum) |
+| location_type | location_type | **EXPANDED** (enum) | string (enum) |
 | location_name | location_name | Unchanged | string |
 | target_audience | target_audience | Unchanged | string |
 | adformat | adformat | Unchanged | string |
@@ -361,9 +361,13 @@ This document provides a comprehensive field-by-field comparison between v2.0 an
 
 ### location_type (expanded)
 
+Applies to campaign `target_locations[].location_type` / `exclusion_type` and to line item `location_type`.
+
 **v2.0**: `["Country", "State"]`
 
 **v3.0**: `["Country", "State", "DMA", "County", "Postcode", "Radius", "POI"]`
+
+**Amendment (2026-12-29)**: v3.0 originally expanded only the campaign-level enum; line item `location_type` still accepted just `["Country", "State"]`. The line item enum now matches the campaign one. This is additive: every document that was valid before remains valid. Validators using an earlier copy of the v3.0 schema (including mediaplanpy 3.0.12 and earlier) will report the additional values as errors.
 
 ---
 

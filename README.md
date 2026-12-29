@@ -121,6 +121,7 @@ Version 3.0 represents a major evolution of the schema with several breaking cha
 - **Custom properties**: Extensible JSON object for campaign settings
 
 **Lineitem-Level Enhancements:**
+- **location_type** (expanded): Supports the same location types as campaign `target_locations` (Country, State, DMA, County, Postcode, Radius, POI)
 - **kpi_value**: Target value for the lineitem's primary KPI
 - **buy_type & buy_commitment**: Media buying arrangement details (Auction, Programmatic Guaranteed, Upfront, etc.)
 - **is_aggregate & aggregation_level**: Support for aggregate line items (channel-level budgets, campaign-level constraints)
