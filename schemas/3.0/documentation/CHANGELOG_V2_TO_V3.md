@@ -216,7 +216,7 @@ This document provides a comprehensive field-by-field comparison between v2.0 an
 | objective | objective | Unchanged | string |
 | start_date | start_date | Unchanged | string (date) |
 | end_date | end_date | Unchanged | string (date) |
-| budget_currency | budget_currency | Unchanged | string |
+| budget_currency | budget_currency | **PATTERN ADDED** (3 letters) | string |
 | budget_total | budget_total | Unchanged | number |
 | agency_id | agency_id | Unchanged | string |
 | agency_name | agency_name | Unchanged | string |
@@ -299,7 +299,7 @@ This document provides a comprehensive field-by-field comparison between v2.0 an
 | dim_custom10 | dim_custom10 | Unchanged | string |
 | - | is_aggregate | **NEW** | boolean |
 | - | aggregation_level | **NEW** | string |
-| cost_currency | cost_currency | Unchanged | string |
+| cost_currency | cost_currency | **PATTERN ADDED** (3 letters) | string |
 | - | cost_currency_exchange_rate | **NEW** | number |
 | cost_total | cost_total | Unchanged | number |
 | cost_media | cost_media | Unchanged | number |
@@ -368,6 +368,18 @@ Applies to campaign `target_locations[].location_type` / `exclusion_type` and to
 **v3.0**: `["Country", "State", "DMA", "County", "Postcode", "Radius", "POI"]`
 
 **Amendment (2026-12-29)**: v3.0 originally expanded only the campaign-level enum; line item `location_type` still accepted just `["Country", "State"]`. The line item enum now matches the campaign one. This is additive: every document that was valid before remains valid. Validators using an earlier copy of the v3.0 schema (including mediaplanpy 3.0.12 and earlier) will report the additional values as errors.
+
+### Currency fields (pattern added)
+
+Applies to campaign `budget_currency` and line item `cost_currency`.
+
+**v2.0**: any string
+
+**v3.0**: a 3-letter code, `"pattern": "^[A-Za-z]{3}$"` (e.g. USD, EUR, GBP)
+
+**Amendment (2026-12-30)**: v3.0 originally accepted any string here, although the fields were always meant to hold ISO 4217 codes and mediaplanpy already rejected values that are not 3 characters long when loading a plan. Unlike the `location_type` amendment this one is stricter: a document with a value such as `"US Dollar"` or `"$"` used to pass schema validation and no longer does. The pattern checks the shape only, not that the code exists.
+
+The same amendment clarifies two descriptions, with no effect on validation: campaign `budget_total` is independent of the sum of line item `cost_total`, and a `cost_per_unit` formula `coefficient` is the cost of one unit (for impressions, CPM / 1000).
 
 ---
 
